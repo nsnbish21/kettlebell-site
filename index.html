@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РОО ВФГС Чувашии — Гиревой спорт 2026</title>
+    <!-- Современный шрифт 2026: Inter + агрессивный акцидентный -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c0f; /* Тёмная база для экстравагантности */
+            color: #ffffff;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Градиентный фон с эффектом "дымки" — как на современных спорт-сайтах */
+        .glow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 180, 80, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(200, 160, 0, 0.08) 0%, transparent 50%),
+                        #0e1217;
+            z-index: -2;
+        }
+
+        /* Анимированная сетка — тренд 2026 */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 100, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 100, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+        }
+
+        /* HEADER — дерзкий, с неоновым оттенком */
+        .hero {
+            padding: 30px 0 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            background: rgba(8, 12, 16, 0.7);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .emblem {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #1b5e20, #2e7d32);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 28px;
+            color: #ffd700;
+            box-shadow: 0 0 25px rgba(46, 125, 50, 0.7);
+            border: 1.5px solid rgba(255, 215, 0, 0.5);
+            transform: rotate(5deg);
+            transition: transform 0.2s ease;
+        }
+
+        .emblem:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .org-title h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, #c8e6c9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+        }
+
+        .org-title .sub {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #b0bec5;
+            letter-spacing: 2px;
+        }
+
+        .hero-year {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ffd700, #b2ff59);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* NAV — минимализм + акцент */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 20px;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.25s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #ffd700;
+            box-shadow: 0 0 15px #ffd700;
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* СЕКЦИИ — с отступами как на wrestrus.ru (крупно) */
+        section {
+            padding: 90px 0;
+            position: relative;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            background: linear-gradient(145deg, #fff, #a5d6a7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 5px;
+            background: #ffd700;
+            margin: 20px auto 0;
+            box-shadow: 0 0 25px #ffd700;
+        }
+
+        /* КАРТОЧКИ РУКОВОДСТВА — экстравагантный стиль 2026 */
+        .leadership-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .leader-card {
+            background: rgba(20, 28, 36, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 40px;
+            padding: 35px 30px 30px;
+            width: 340px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 30px 40px -15px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leader-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,215,0,0.12), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s;
+            pointer-events: none;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-12px);
+            border-color: #ffd700;
+            box-shadow: 0 40px 50px -10px #00000080, 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .leader-card:hover::before {
+            opacity: 1;
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: #1e2a2a;
+            padding: 4px;
+            background: linear-gradient(145deg, #ffd700, #b8860b);
+            box-shadow: 0 0 40px rgba(255,215,0,0.3);
+            transform: rotate(3deg);
+        }
+
+        .leader-card:hover .photo-frame {
+            transform: rotate(0deg);
+            transition: transform 0.3s;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            display: block;
+            border: 2px solid #0a0c0f;
+        }
+
+        /* фото-заглушка для Моисеева (стильно) */
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #1b2a1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #bdbdbd;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: inherit;
+        }
+
+        .leader-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.9rem;
+            line-height: 1.2;
+            text-align: center;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .leader-title {
+            text-align: center;
+            font-weight: 500;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .leader-divider {
+            width: 60px;
+            height: 2px;
+            background: #2e7d32;
+            margin: 15px auto;
+        }
+
+        /* блок "о нас" — динамика */
+        .about-text {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.5rem;
+            font-weight: 400;
+            text-align: center;
+            background: rgba(0,0,0,0.25);
+            padding: 40px 50px;
+            border-radius: 60px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(46, 125, 50, 0.5);
+        }
+
+        /* Стили для нового текста внутри about-text */
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .about-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ffd700;
+            line-height: 1;
+        }
+
+        .stat-label {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: #b0bec5;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .vk-link {
+            color: #ffd700;
+            text-decoration: none;
+            border-bottom: 1px dotted #ffd700;
+            transition: color 0.2s;
+        }
+
+        .vk-link:hover {
+            color: #b2ff59;
+        }
+
+        /* Галерея — стиль wrestrus: крупные карточки с hover */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            border-radius: 30px;
+            overflow: hidden;
+            height: 280px;
+            position: relative;
+            box-shadow: 0 20px 30px -5px black;
+            transition: 0.3s;
+            border: 1px solid #2e3b2e;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #0a0c0f, transparent);
+            opacity: 0.5;
+        }
+
+        /* Главный тренер — отдельный блок */
+        .coach-spotlight {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            padding: 30px 40px;
+            background: rgba(27, 94, 32, 0.15);
+            border-radius: 100px;
+            border-left: 8px solid #ffd700;
+        }
+
+        .coach-name-large {
+            font-size: 3rem;
+            font-weight: 800;
+            font-family: 'Montserrat';
+        }
+
+        /* футер */
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #9e9e9e;
+        }
+
+        /* адаптив */
+        @media (max-width: 800px) {
+            h2 { font-size: 2.8rem; }
+            .org-title h1 { font-size: 1.6rem; }
+            .hero-year { font-size: 2rem; }
+            nav { gap: 20px; }
+            .about-text { font-size: 1rem; padding: 25px; }
+            .stat-number { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-top">
+                <div class="logo-area">
+                    <div class="emblem">ЧР</div>
+                    <div class="org-title">
+                        <div class="sub">РОО «ВФГС»</div>
+                        <h1>Чувашская<br>Республика</h1>
+                    </div>
+                </div>
+                <div class="hero-year">
+                    2026
+                </div>
+            </div>
+            <nav>
+                <a href="#about">О нас</a>
+                <a href="#leadership">Руководство</a>
+                <a href="#coach">Тренер</a>
+                <a href="#gallery">Галерея</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- О НАС (ОБНОВЛЁННЫЙ БЛОК) -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>О нас в цифрах и лицах</h2>
+                </div>
+                <div class="about-text">
+                    <p style="margin-bottom: 30px; font-weight: 500;">
+                        Региональное отделение «Всероссийской Федерации гиревого спорта» Чувашской Республики — 
+                        это не просто организация, это кузница чемпионов. Мы объединяем профессиональных атлетов, 
+                        тренеров и любителей гиревого спорта со всех уголков Республики.
+                    </p>
+                    
+                    <!-- Блок с ключевыми фактами (в стиле VK паблика) -->
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">300+</div>
+                            <div class="stat-label">спортсменов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">МС и МСМК</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">турниров в год</div>
+                        </div>
+                    </div>
+
+                    <p>
+                        <span class="highlight">🏆 Чемпионы Мира и Европы:</span> В составе сборной команды Чувашии выступают 
+                        титулованные спортсмены, чьи имена знает вся страна: <strong>Александр Хвостов, Дмитрий Егоров, 
+                        Сергей Васильев</strong> и другие мастера, регулярно привозящие золото с крупнейших стартов.
+                    </p>
+                    <p>
+                        <span class="highlight">📍 География:</span> Активно работаем в Чебоксарах, Новочебоксарске, Канаше, 
+                        Алатыре и районных центрах. Проводим Кубки Чувашии, мемориалы выдающихся тренеров, а также 
+                        ежегодный турнир на призы Главы Республики. Следите за анонсами в нашем сообществе ВКонтакте 
+                        <a href="https://vk.com/fgschr21" target="_blank" class="vk-link">@fgschr21</a>.
+                    </p>
+                    <p style="margin-top: 20px; font-weight: 700; color: #b2ff59;">Экстравагантно. Мощно. 2026.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- РУКОВОДСТВО (ДЕЙСТВУЮЩИЕ ЛИЦА) -->
+        <section id="leadership">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Лидеры федерации</h2>
+                </div>
+                <div class="leadership-grid">
+                    
+                    <!-- Карточка: Председатель Лизнов Юрий Геннадьевич (фото из вложения) -->
+                    <div class="leader-card">
+                        <div class="photo-frame">
+                            <!-- ВСТАВЛЕНО ФОТО ЮРИЯ ГЕННАДЬЕВИЧА ЛИЗНОВА (вложение2) -->
+                            <img src="https://i.ibb.co/MDs5knz/liznov-yuriy.jpg" alt="Лизнов Юрий Геннадьевич" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="photo-placeholder" style="display: none;">Ю.Г. Лизнов</div>
+                        </div>
+                        <div class="leader-name">Юрий Лизнов</div>
+                        <div class="leader-title">Председатель</div>
+                        <div class="leader-divider"></div>
+                        <p style="text-align: center; color: #cfd8dc;">Стратегия, развитие, высшие достижения.</p>
+                    </div>
+
+                    <!-- Карточка: Первый заместитель Моисеев Юрий Федорович (фото позже) -->
+                    <div class="leader-card">
+                        <div class="photo-frame">
+                            <!-- ЗАГЛУШКА, вы потом замените src на фото Моисеева -->
+                            <div class="photo-placeholder" style="display: flex; background: #1e3a2a;">
+                                <span>📸 Ю.Ф. Моисеев</span>
+                            </div>
+                            <!-- Когда будет фото, раскомментируйте img и удалите placeholder -->
+                            <!-- <img src="путь_к_фото_моисеева.jpg" alt="Моисеев Юрий Федорович"> -->
+                        </div>
+                        <div class="leader-name">Юрий Моисеев</div>
+                        <div class="leader-title">Первый зам. председателя</div>
+                        <div class="leader-divider"></div>
+                        <p style="text-align: center; color: #cfd8dc;">Оперативное управление, нормативы, сборные.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ГЛАВНЫЙ ТРЕНЕР + дополнительный акцент -->
+        <section id="coach">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Тренерский штаб</h2>
+                </div>
+                <div class="coach-spotlight">
+                    <div style="text-align: left;">
+                        <div style="color: #ffd700; font-weight: 600; letter-spacing: 3px;">ГЛАВНЫЙ ТРЕНЕР</div>
+                        <div class="coach-name-large">Борис Глинкин</div>
+                        <div style="font-size: 1.2rem; margin-top: 10px; color: #b0bec5;">Заслуженный работник ФКиС ЧР</div>
+                        <p style="max-width: 450px; margin-top: 20px;">Под его руководством сборная Чувашии — лидер российских и международных стартов. Авторские методики, воспитание чемпионов мира и Европы.</p>
+                    </div>
+                    <div style="position: relative;">
+                        <div style="width: 180px; height: 180px; background: #1b5e20; border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%; border: 4px solid #ffd700; box-shadow: 0 0 45px #2e7d32; display: flex; align-items: center; justify-content: center; font-size: 4rem; transform: rotate(-5deg);">
+                            🏋️
+                        </div>
+                        <!-- место под фото Глинкина, если нужно -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ГАЛЕРЕЯ (экстравагантные спортивные фото) -->
+        <section id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Энергия гирь</h2>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.pexels.com/photos/260447/pexels-photo-260447.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Гиревой спорт ">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.pexels.com/photos/949132/pexels-photo-949132.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Тренировка">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Соревнования">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.pexels.com/photos/1552252/pexels-photo-1552252.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Сила">
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 30px; color: #90a4ae;">Больше фото — в наших соцсетях. #гиревойспортЧувашия2026</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p style="font-size: 1.2rem; font-weight: 600;">Региональное отделение общероссийской общественной организации<br>«Всероссийской Федерации гиревого спорта» Чувашской Республики</p>
+            <p style="margin-top: 15px;">© 2026 · Чебоксары · Все права защищены. Экстравагантно и актуально.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.6;">Дизайн вдохновлён ведущими спортивными федерациями.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипт для плавной прокрутки -->
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
